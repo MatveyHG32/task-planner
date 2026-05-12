@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ task.title }} — Планировщик задач{% endblock %}
+{% block content %}
+<section class="page-header page-header--narrow">
+    <a href="/dashboard" class="page-header__back">← Все задачи</a>
+    <h1 class="page-header__title">{{ task.title }}</h1>
+</section>
+
+<article class="task-detail">
+    <div class="task-detail__meta">
+        <span class="badge badge--{{ task.priority.value }}">
+            {{ task.priority | priority_label }}
+        </span>
+        <span class="status-chip status-chip--{{ task.status.value }}">
+            {{ task.status | status_label }}
+        </span>
+        <span class="task-detail__creator">Создал: <strong>{{ task.creator.username }}</strong></span>
+        {% if task.assignee %}
+            <span class="task-detail__assignee">Назначено: <strong>{{ task.assignee.username }}</strong></span>
+        {% else %}
+            <span class="task-detail__assignee task-detail__assignee--empty">Не назначено</span>
+        {% endif %}
+    </div>
+
+    <div class="task-detail__body">
+        {% if task.description %}
+            <p>{{ task.description }}</p>
+        {% else %}
+            <p class="text-muted">Без описания.</p>
+        {% endif %}
+    </div>
+
+    <div class="task-detail__actions">
+        <form method="post" action="/tasks/{{ task.id }}/status" class="inline-form">
+            <label class="field field--inline">
+                <span class="field__label">Сменить статус</span>
+                <select name="status">
+                    {% for s in statuses %}
+                        <option value="{{ s.value }}" {% if s == task.status %}selected{% endif %}>
+                            {{ s | status_label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </label>
+            <button type="submit" class="btn btn--secondary btn--sm">Сохранить статус</button>
+        </form>
+
+        <div class="task-detail__manage">
+            <a href="/tasks/{{ task.id }}/edit" class="btn btn--primary btn--sm">Редактировать</a>
+            {% if task.creator_id == current_user.id %}
+                <form method="post" action="/tasks/{{ task.id }}/delete" class="inline-form"
+                      onsubmit="return confirm('Удалить задачу? Действие необратимо.')">
+                    <button type="submit" class="btn btn--danger btn--sm">Удалить</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</article>
+{% endblock %}

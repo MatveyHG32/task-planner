@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{% if task %}Изменить задачу{% else %}Новая задача{% endif %} — Планировщик задач{% endblock %}
+{% block content %}
+<section class="page-header page-header--narrow">
+    <a href="{% if task %}/tasks/{{ task.id }}{% else %}/dashboard{% endif %}" class="page-header__back">← Назад</a>
+    <h1 class="page-header__title">{% if task %}Изменить задачу{% else %}Новая задача{% endif %}</h1>
+</section>
+
+{% if error %}<div class="alert alert--error">{{ error }}</div>{% endif %}
+
+<form method="post" action="{% if task %}/tasks/{{ task.id }}/edit{% else %}/tasks{% endif %}" class="form form--card">
+    <label class="field">
+        <span class="field__label">Название</span>
+        <input type="text" name="title" required maxlength="255"
+               value="{{ task.title if task else '' }}">
+    </label>
+    <label class="field">
+        <span class="field__label">Описание</span>
+        <textarea name="description" rows="5" maxlength="10000">{{ task.description if task else '' }}</textarea>
+    </label>
+    <div class="form__row">
+        <label class="field">
+            <span class="field__label">Приоритет</span>
+            <select name="priority">
+                {% for p in priorities %}
+                    <option value="{{ p.value }}" {% if task and task.priority == p %}selected{% elif not task and p.value == 'medium' %}selected{% endif %}>
+                        {{ p | priority_label }}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+        <label class="field">
+            <span class="field__label">Статус</span>
+            <select name="status">
+                {% for s in statuses %}
+                    <option value="{{ s.value }}" {% if task and task.status == s %}selected{% elif not task and s.value == 'todo' %}selected{% endif %}>
+                        {{ s | status_label }}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+        <label class="field">
+            <span class="field__label">Исполнитель</span>
+            <select name="assignee_id">
+                <option value="">— не назначено —</option>
+                {% for u in users %}
+                    <option value="{{ u.id }}"
+                            {% if task and task.assignee_id == u.id %}selected{% elif not task and u.id == current_user.id %}selected{% endif %}>
+                        {{ u.username }}{% if u.full_name %} · {{ u.full_name }}{% endif %}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+    </div>
+    <div class="form__actions">
+        <button type="submit" class="btn btn--primary">{% if task %}Сохранить{% else %}Создать задачу{% endif %}</button>
+        <a href="{% if task %}/tasks/{{ task.id }}{% else %}/dashboard{% endif %}" class="btn btn--ghost">Отмена</a>
+    </div>
+</form>
+{% endblock %}

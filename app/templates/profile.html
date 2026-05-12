@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Профиль — Планировщик задач{% endblock %}
+{% block content %}
+<section class="page-header page-header--narrow">
+    <h1 class="page-header__title">Профиль</h1>
+</section>
+
+<div class="profile-card">
+    <div class="profile-card__head">
+        <span class="avatar avatar--lg">{{ current_user.username[:1] | upper }}</span>
+        <div>
+            <h2 class="profile-card__name">
+                {{ current_user.full_name or current_user.username }}
+            </h2>
+            <p class="profile-card__sub">@{{ current_user.username }} · {{ current_user.email }}</p>
+        </div>
+    </div>
+    <dl class="profile-card__info">
+        <div>
+            <dt>Зарегистрирован</dt>
+            <dd>{{ current_user.created_at.strftime('%d.%m.%Y %H:%M') }}</dd>
+        </div>
+        <div>
+            <dt>ID</dt>
+            <dd>#{{ current_user.id }}</dd>
+        </div>
+    </dl>
+
+    <h3 class="profile-card__section-title">Статистика задач</h3>
+    <div class="stats">
+        <div class="stat"><span class="stat__value">{{ counts.total }}</span><span class="stat__label">Всего</span></div>
+        <div class="stat stat--accent-blue"><span class="stat__value">{{ counts.todo }}</span><span class="stat__label">К выполнению</span></div>
+        <div class="stat stat--accent-amber"><span class="stat__value">{{ counts.in_progress }}</span><span class="stat__label">В работе</span></div>
+        <div class="stat stat--accent-emerald"><span class="stat__value">{{ counts.done }}</span><span class="stat__label">Готово</span></div>
+    </div>
+</div>
+{% endblock %}
