@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Ошибка {{ status_code }} — Планировщик задач{% endblock %}
+{% block content %}
+<section class="error-page">
+    <div class="error-page__code">{{ status_code }}</div>
+    <h1 class="error-page__title">Что-то пошло не так</h1>
+    <p class="error-page__lead">{{ detail or 'Повторите попытку позже.' }}</p>
+    <a href="/dashboard" class="btn btn--primary">К моим задачам</a>
+</section>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Планировщик задач — учёт и распределение задач команды{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero__text">
+        <span class="hero__pill">FastAPI · SQLite · учебная практика</span>
+        <h1 class="hero__title">Управляйте задачами и поручениями <span class="text-accent">в одном месте</span></h1>
+        <p class="hero__lead">
+            Добавляйте задачи, назначайте исполнителей, выставляйте приоритеты и отслеживайте
+            статус выполнения. Простой и аккуратный интерфейс — без лишнего.
+        </p>
+        <div class="hero__actions">
+            <a href="/register" class="btn btn--primary btn--lg">Создать аккаунт</a>
+            <a href="/login" class="btn btn--secondary btn--lg">У меня уже есть аккаунт</a>
+        </div>
+        <ul class="hero__features">
+            <li><span class="dot dot--indigo"></span> Регистрация и вход</li>
+            <li><span class="dot dot--amber"></span> 4 уровня приоритета</li>
+            <li><span class="dot dot--emerald"></span> Назначение исполнителя</li>
+            <li><span class="dot dot--violet"></span> Статусы «todo / in progress / done»</li>
+        </ul>
+    </div>
+    <div class="hero__preview" aria-hidden="true">
+        <div class="preview-card">
+            <div class="preview-card__header">
+                <span class="preview-card__dot"></span>
+                <span class="preview-card__dot preview-card__dot--mid"></span>
+                <span class="preview-card__dot preview-card__dot--low"></span>
+                <span class="preview-card__title">Мои задачи</span>
+            </div>
+            <div class="preview-card__body">
+                <div class="preview-task preview-task--urgent">
+                    <span class="badge badge--urgent">Срочно</span>
+                    <div>
+                        <strong>Защитить отчёт по практике 1</strong>
+                        <small>Назначено: я</small>
+                    </div>
+                    <span class="status-chip status-chip--in_progress">В работе</span>
+                </div>
+                <div class="preview-task">
+                    <span class="badge badge--high">Высокий</span>
+                    <div>
+                        <strong>Согласовать дизайн с руководителем</strong>
+                        <small>Назначено: anna</small>
+                    </div>
+                    <span class="status-chip status-chip--todo">К выполнению</span>
+                </div>
+                <div class="preview-task">
+                    <span class="badge badge--medium">Средний</span>
+                    <div>
+                        <strong>Сверстать страницу задачи</strong>
+                        <small>Назначено: я</small>
+                    </div>
+                    <span class="status-chip status-chip--done">Готово</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

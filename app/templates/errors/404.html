@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}404 — страница не найдена{% endblock %}
+{% block content %}
+<section class="error-page">
+    <div class="error-page__code">404</div>
+    <h1 class="error-page__title">Страница не найдена</h1>
+    <p class="error-page__lead">{{ detail or 'Похоже, такой страницы нет. Перейдите к списку задач.' }}</p>
+    <a href="/dashboard" class="btn btn--primary">К моим задачам</a>
+</section>
+{% endblock %}

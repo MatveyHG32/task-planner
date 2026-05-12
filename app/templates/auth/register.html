@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — Планировщик задач{% endblock %}
+{% block content %}
+<section class="auth-card">
+    <h1 class="auth-card__title">Регистрация</h1>
+    <p class="auth-card__lead">Создайте аккаунт, чтобы добавлять задачи и назначать их исполнителям.</p>
+    {% if error %}<div class="alert alert--error">{{ error }}</div>{% endif %}
+    <form method="post" action="/register" class="form">
+        <label class="field">
+            <span class="field__label">E-mail</span>
+            <input type="email" name="email" required autocomplete="email"
+                   value="{{ form.email or '' }}">
+        </label>
+        <label class="field">
+            <span class="field__label">Логин</span>
+            <input type="text" name="username" required minlength="3" maxlength="64"
+                   pattern="[A-Za-z0-9_.-]+" autocomplete="username"
+                   value="{{ form.username or '' }}">
+            <span class="field__hint">Латиница, цифры, точка, дефис, подчёркивание</span>
+        </label>
+        <label class="field">
+            <span class="field__label">Имя (как будут видеть другие)</span>
+            <input type="text" name="full_name" maxlength="255"
+                   value="{{ form.full_name or '' }}">
+        </label>
+        <label class="field">
+            <span class="field__label">Пароль</span>
+            <input type="password" name="password" required minlength="6" autocomplete="new-password">
+            <span class="field__hint">Минимум 6 символов</span>
+        </label>
+        <label class="field">
+            <span class="field__label">Повторите пароль</span>
+            <input type="password" name="password_confirm" required minlength="6" autocomplete="new-password">
+        </label>
+        <button type="submit" class="btn btn--primary btn--block">Создать аккаунт</button>
+    </form>
+    <p class="auth-card__hint">
+        Уже зарегистрированы? <a href="/login">Войти</a>
+    </p>
+</section>
+{% endblock %}

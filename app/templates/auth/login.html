@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Вход — Планировщик задач{% endblock %}
+{% block content %}
+<section class="auth-card">
+    <h1 class="auth-card__title">Вход</h1>
+    <p class="auth-card__lead">Введите логин (или e-mail) и пароль, чтобы продолжить.</p>
+    {% if error %}<div class="alert alert--error">{{ error }}</div>{% endif %}
+    <form method="post" action="/login" class="form">
+        <label class="field">
+            <span class="field__label">Логин или e-mail</span>
+            <input type="text" name="username_or_email" required autocomplete="username"
+                   value="{{ form.username_or_email or '' }}">
+        </label>
+        <label class="field">
+            <span class="field__label">Пароль</span>
+            <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="btn btn--primary btn--block">Войти</button>
+    </form>
+    <p class="auth-card__hint">
+        Нет аккаунта? <a href="/register">Зарегистрироваться</a>
+    </p>
+</section>
+{% endblock %}
